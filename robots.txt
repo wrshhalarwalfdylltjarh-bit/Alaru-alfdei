@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ten-orpin-58.vercel.app/sitemap.xml
