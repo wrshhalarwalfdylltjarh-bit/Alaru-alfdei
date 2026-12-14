@@ -243,6 +243,13 @@
     html[data-lang="ar"] [data-en]{display:none!important}
     html[data-lang="ar"] [data-ar]{display:inline}
 
+  
+    .benefit-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:12px 16px;background:linear-gradient(90deg,#1a1508,#2a2210);border-bottom:1px solid var(--line)}
+    .benefit-chip{display:inline-flex;align-items:center;gap:8px;background:rgba(184,134,11,.15);border:1px solid rgba(184,134,11,.45);color:#f5e6b8;padding:10px 16px;border-radius:999px;font-weight:800;font-size:.92rem}
+    .benefit-chip span.ico{font-size:1.1rem}
+    html[data-theme="light"] .benefit-strip{background:linear-gradient(90deg,#fff8e7,#f5ecd0);border-bottom-color:#e8d9a8}
+    html[data-theme="light"] .benefit-chip{background:#fff;border-color:#d4af37;color:#5c4a12}
+
   </style>
 </head>
 <body>
@@ -284,6 +291,13 @@
       </div>
     </div>
   </header>
+
+
+  <div class="benefit-strip" aria-label="مزايا الخدمة">
+    <div class="benefit-chip"><span class="ico">🚚</span><span data-ar>توصيل مجاني</span><span data-en>Free delivery</span></div>
+    <div class="benefit-chip"><span class="ico">🔧</span><span data-ar>تركيب مجاني</span><span data-en>Free installation</span></div>
+    <div class="benefit-chip"><span class="ico">✅</span><span data-ar>دفع عند الاستلام</span><span data-en>Cash on delivery</span></div>
+  </div>
 
   <section class="hero" aria-label="بنر الأرو الفضي">
     <div class="hero-bg" role="img" aria-label="ورشة الأرو الفضي للتجارة — غرف نوم وخزائن"></div>
