@@ -247,6 +247,11 @@
     .benefit-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:12px 16px;background:linear-gradient(90deg,#1a1508,#2a2210);border-bottom:1px solid var(--line)}
     .benefit-chip{display:inline-flex;align-items:center;gap:8px;background:rgba(184,134,11,.15);border:1px solid rgba(184,134,11,.45);color:#f5e6b8;padding:10px 16px;border-radius:999px;font-weight:800;font-size:.92rem}
     .benefit-chip span.ico{font-size:1.1rem}
+
+    .payment-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:10px 14px 14px;background:var(--card);border-bottom:1px solid var(--line)}
+    .pay-chip{display:inline-flex;align-items:center;gap:6px;background:rgba(184,134,11,.08);border:1px solid rgba(184,134,11,.35);color:var(--text);padding:8px 12px;border-radius:12px;font-weight:700;font-size:.82rem}
+    html[data-theme="light"] .pay-chip{background:#fffdf6;border-color:#e6d190;color:#3f320f}
+
     html[data-theme="light"] .benefit-strip{background:linear-gradient(90deg,#fff8e7,#f5ecd0);border-bottom-color:#e8d9a8}
     html[data-theme="light"] .benefit-chip{background:#fff;border-color:#d4af37;color:#5c4a12}
 
@@ -297,6 +302,14 @@
     <div class="benefit-chip"><span class="ico">🚚</span><span data-ar>توصيل مجاني</span><span data-en>Free delivery</span></div>
     <div class="benefit-chip"><span class="ico">🔧</span><span data-ar>تركيب مجاني</span><span data-en>Free installation</span></div>
     <div class="benefit-chip"><span class="ico">✅</span><span data-ar>دفع عند الاستلام</span><span data-en>Cash on delivery</span></div>
+  </div>
+
+
+  <div class="payment-strip" aria-label="وسائل الدفع">
+    <div class="pay-chip"><span>💳</span><span data-ar>يُقبل بطاقات الائتمان</span><span data-en>Credit cards accepted</span></div>
+    <div class="pay-chip"><span>🏦</span><span data-ar>يُقبل بطاقات السحب الآلي</span><span data-en>Debit cards accepted</span></div>
+    <div class="pay-chip"><span>📱</span><span data-ar>دفع عبر الجوال NFC</span><span data-en>Mobile NFC payments</span></div>
+    <div class="pay-chip"><span>✅</span><span data-ar>طرق دفع غير نقدية</span><span data-en>Non-cash payments</span></div>
   </div>
 
   <section class="hero" aria-label="بنر الأرو الفضي">
@@ -785,13 +798,25 @@
         var d=new Date();
         var day=d.getDay(); // 0 Sun ... 5 Fri
         var y=d.getFullYear();
+        var m=d.getMonth(); // 0-11
+        var date=d.getDate();
         var national=new Date(y,8,23); // Sep 23
         if(d>national) national=new Date(y+1,8,23);
-        var daysTo=Math.ceil((national-d)/(1000*60*60*24));
+        var daysToNat=Math.ceil((national-d)/(1000*60*60*24));
+        // نهاية السنة: من 15 ديسمبر حتى 31 ديسمبر
+        var yearEnd = (m===11 && date>=15);
+        // بداية السنة: من 1 يناير حتى 15 يناير
+        var yearStart = (m===0 && date<=15);
         var main='', accent='';
-        if(daysTo>=0 && daysTo<=20){
+        if(daysToNat>=0 && daysToNat<=20){
           main='عرض اليوم الوطني — خصم مميز على غرف النوم والخزائن والمراتب حتى 23 سبتمبر';
           accent='احتفل مع الأرو الفضي بعرض اليوم الوطني · واتساب الآن';
+        } else if(yearEnd){
+          main='عرض نهاية السنة — جهّز غرفة نومك قبل العام الجديد · توصيل وتركيب مجاني';
+          accent='عروض ختام السنة من الأرو الفضي · غرف نوم · خزائن · مراتب';
+        } else if(yearStart){
+          main='عرض بداية السنة — ابدأ عامك بغرفة أجدد · توصيل وتركيب مجاني';
+          accent='عروض رأس السنة من الأرو الفضي للعملاء الجدد · واتساب الآن';
         } else if(day===5 || day===4){
           main='عرض الجمعة — خصم إضافي على الطلبات الجديدة عبر واتساب';
           accent='جمعتك أوفر مع الأرو الفضي · غرف نوم · خزائن · مراتب';
@@ -801,6 +826,7 @@
             'عرض اليوم: معاينة في المعرض + عرض سعر فوري على غرف النوم',
             'عرض اليوم: خصم على الخزائن التفصيل عند الطلب هذا الأسبوع',
             'عرض اليوم: مراتب مع توصيل وتركيب داخل الرياض',
+            'عرض الأسبوع: توصيل وتركيب مجاني داخل الرياض',
             'عرض اليوم للعملاء الجدد — تأكيد المقاس والموديل قبل الدفع'
           ];
           main=daily[day%daily.length];
@@ -808,7 +834,6 @@
         }
         var els=document.querySelectorAll('#promoText1, #promoText1b');
         els.forEach(function(el){ if(el) el.textContent=main; });
-        // update second rotating line if present
         var items=document.querySelectorAll('#promoTrack .item');
         if(items.length>=2) items[1].textContent=accent;
         if(items.length>=6) items[5].textContent=accent;
